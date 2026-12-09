@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
-    Browser = p.chromium.launch (headless=False)
+    Browser = p.chromium.launch (headless=True)
     page = Browser.new_page()
 
     page.goto("https://the-internet.herokuapp.com/login")

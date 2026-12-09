@@ -23,12 +23,12 @@ def _launch_browser(p, browser_name: str):
     name = browser_name.lower()
     if name == "chrome":
         # Uses installed Google Chrome; remove channel="chrome" to use Playwright Chromium instead
-        return p.chromium.launch(channel="chrome", headless=False, slow_mo=150)
+        return p.chromium.launch(channel="chrome", headless=True, slow_mo=150)
     if name == "firefox":
-        return p.firefox.launch(headless=False, slow_mo=150)
+        return p.firefox.launch(headless=True, slow_mo=150)
     if name == "edge":
         # Uses installed Microsoft Edge
-        return p.chromium.launch(channel="msedge", headless=False, slow_mo=150)
+        return p.chromium.launch(channel="msedge", headless=True, slow_mo=150)
     raise ValueError(f"Unsupported browser: {browser_name}")
 
 

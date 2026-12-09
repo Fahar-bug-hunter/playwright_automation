@@ -17,7 +17,7 @@ ADVERSARIAL_INPUTS = [
 
 def run_security_suite() -> None:
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", headless=False, slow_mo=200)
+        browser = p.chromium.launch(channel="chrome", headless=True, slow_mo=200)
         context = browser.new_context()
         page = context.new_page()
 

@@ -7,7 +7,7 @@ INVALID_PASSWORD = "WrongPassword123!"
 
 def test_invalid_login_not_allowed() -> None:
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", headless=False, slow_mo=300)
+        browser = p.chromium.launch(channel="chrome", headless=True, slow_mo=300)
         context = browser.new_context()
         page = context.new_page()
 

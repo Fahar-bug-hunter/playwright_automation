@@ -12,8 +12,8 @@ VALID_PASS = "SuperSecretPassword!"
 
 def run_all_checks() -> None:
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", headless=False, slow_mo=150)
-        #browser = p.firefox.launch(headless=False, slow_mo=300)
+        browser = p.chromium.launch(channel="chrome", headless=True, slow_mo=150)
+        #browser = p.firefox.launch(headless=True, slow_mo=300)
         context = browser.new_context()
         page = context.new_page()
 

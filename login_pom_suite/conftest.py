@@ -29,7 +29,7 @@ def chrome_page():
     _SESSION_START_TS = time.perf_counter()
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", headless=False, slow_mo=150)
+        browser = p.chromium.launch(channel="chrome", headless=True, slow_mo=150)
         context = browser.new_context()
         page = context.new_page()
         try:

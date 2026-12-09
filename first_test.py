@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 def main():
         with sync_playwright() as p:
         # Launch Chromium with the browser window visible
-                browser = p.chromium.launch(headless=False)
+                browser = p.chromium.launch(headless=True)
                 page = browser.new_page()
 
                 # Navigate to a website

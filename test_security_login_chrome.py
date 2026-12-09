@@ -11,7 +11,7 @@ XSS_PROBE = "<script>window.__xssTriggered = true;</script>"
 
 def run_security_checks() -> None:
     with sync_playwright() as p:
-        browser = p.chromium.launch(channel="chrome", headless=False, slow_mo=250)
+        browser = p.chromium.launch(channel="chrome", headless=True, slow_mo=250)
         context = browser.new_context()
         page = context.new_page()
 

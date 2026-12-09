@@ -7,7 +7,7 @@ PASSWORD = "SuperSecretPassword!"
 def automate_login() -> None:
     with sync_playwright() as p:
         # Use channel="chrome" to launch your installed Google Chrome browser
-        browser = p.chromium.launch(channel="chrome", headless=False, slow_mo=300)
+        browser = p.chromium.launch(channel="chrome", headless=True, slow_mo=300)
         context = browser.new_context()
         page = context.new_page()
 

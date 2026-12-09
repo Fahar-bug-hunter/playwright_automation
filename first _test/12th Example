@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as z:
-    Browser = z.chromium.launch(headless=False)
+    Browser = z.chromium.launch(headless=True)
     page = Browser.new_page()
     page.goto ("https://faharabbas-bug-hunter.github.io/")
     print("Page Title", page.title())

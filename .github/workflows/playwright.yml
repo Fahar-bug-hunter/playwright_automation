@@ -29,4 +29,4 @@ jobs:
         run: python -m playwright install --with-deps chromium firefox webkit
 
       - name: Run Playwright tests
-        xvfb-run: pytest
+        run: pytest

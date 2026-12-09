@@ -8,7 +8,7 @@ PASSWORD = "SuperSecretPassword!"
 def automate_login() -> None:
     with sync_playwright() as p:
         # Launch Playwright's bundled Firefox browser
-        browser = p.firefox.launch(headless=False , slow_mo=300)
+        browser = p.firefox.launch(headless=True , slow_mo=300)
         context = browser.new_context()
         page = context.new_page()
 

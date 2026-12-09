@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 
 #with sync_playwright() as p:
 
-    # browser = p.chromium.launch(headless=False)
+    # browser = p.chromium.launch(headless=True)
     
     
     # ==============================================================================
@@ -13,13 +13,13 @@ def _launch_browser(p, browser_name: str):
     name = browser_name.lower()
     if name == "chrome": 
         #if name == "chrome":
-        browser = p.chromium.launch(channel="chrome", headless=False, slow_mo=25)
+        browser = p.chromium.launch(channel="chrome", headless=True, slow_mo=25)
         page = browser.new_page()
     if name == "firefox":
-        browser = p.firefox.launch(headless=False, slow_mo=25)
+        browser = p.firefox.launch(headless=True, slow_mo=25)
         page = browser.new_page()
     if name == "edge":
-        browser = p.chromium.launch(channel="msedge", headless=False, slow_mo=25)
+        browser = p.chromium.launch(channel="msedge", headless=True, slow_mo=25)
         page = browser.new_page()
         raise ValueError(f"Unsupported browser: {browser_name}")
         page.goto("https://www.facebook.com/")

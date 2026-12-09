@@ -3,8 +3,8 @@ from playwright.sync_api import sync_playwright
 def main():
    with sync_playwright() as p:
       #Launch Chromimun with the browser window visable 
-      #browser = p.chromium.launch(headless=False)
-      browser = p.firefox.launch(headless=False, slow_mo=300)
+      #browser = p.chromium.launch(headless=True)
+      browser = p.firefox.launch(headless=True, slow_mo=300)
       page = browser.new_page()
 
       #Navigate to the website 

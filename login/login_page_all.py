@@ -4,11 +4,11 @@ from playwright.sync_api import sync_playwright
 def _launch_browser(p, browser_name: str):
     name = browser_name.strip().lower()
     if name == "chrome":
-        return p.chromium.launch(channel="chrome", headless=False, slow_mo=25)
+        return p.chromium.launch(channel="chrome", headless=True, slow_mo=25)
     if name == "firefox":
-        return p.firefox.launch(headless=False, slow_mo=25)
+        return p.firefox.launch(headless=True, slow_mo=25)
     if name == "edge":
-        return p.chromium.launch(channel="msedge", headless=False, slow_mo=25)
+        return p.chromium.launch(channel="msedge", headless=True, slow_mo=25)
     raise ValueError(f"Unsupported browser: {browser_name}")
 
 

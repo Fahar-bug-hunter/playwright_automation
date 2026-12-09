@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeo
 
 def run_automation(url: str = "https://example.com", screenshot_path: str = "page.png") -> None:
     with sync_playwright() as p:
-        # Set headless=False to watch the browser window open on screen
+        # Set headless=True to watch the browser window open on screen
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(viewport={"width": 1280, "height": 800})
         page = context.new_page()
