@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cross-Browser QA & Security Report</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
+  .container { max-width: 1050px; margin: 0 auto; }
+  .summary { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); margin-bottom: 20px; }
+  .badge { color: #fff; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; }
+  .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); margin-bottom: 20px; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #f1f5f9; }
+</style>
+</head>
+<body>
+<div class='container'>
+  <div class='summary'>
+    <div style='display:flex;justify-content:space-between;align-items:center;'>
+      <h1>Cross-Browser Test Execution Report</h1>
+      <span class='badge' style='background:#16a34a;'>PASSED</span>
+    </div>
+    <p><strong>Generated:</strong> 2026-12-04 20:39:45 &nbsp;|&nbsp;
+       <strong>Total Passed Checks:</strong> 87 &nbsp;|&nbsp;
+       <strong>Duration:</strong> 63.21s</p>
+  </div>
+  <div class='card'><div class='card-header'><h2>UnitTests</h2><span class='badge' style='background:#16a34a;'>PASSED (6 passed)</span></div><table><thead><tr><th>Test ID</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td><code>UT-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid credential format check passed.</td></tr>
+<tr><td><code>UT-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Blank/whitespace username rejected.</td></tr>
+<tr><td><code>UT-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Empty password rejected.</td></tr>
+<tr><td><code>UT-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Boundary length (&gt;256 chars) rejected.</td></tr>
+<tr><td><code>UT-05</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Strict redirect path parser verified.</td></tr>
+<tr><td><code>UT-06</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Flash message sanitizer verified.</td></tr></tbody></table></div><div class='card'><div class='card-header'><h2>Chrome</h2><span class='badge' style='background:#16a34a;'>PASSED (27 passed)</span></div><table><thead><tr><th>Test ID</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td><code>PERF-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>GET /login loaded with HTTP 200 in 4021.3 ms</td></tr>
+<tr><td><code>WB-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Internal form structure verified (id=&#x27;login&#x27;, method=&#x27;post&#x27;, action=&#x27;/authenticate&#x27;).</td></tr>
+<tr><td><code>WB-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Input attributes verified (name=&#x27;username&#x27;, name=&#x27;password&#x27;, type=&#x27;password&#x27;).</td></tr>
+<tr><td><code>WB-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Pre-login session cookie present (HttpOnly=True).</td></tr>
+<tr><td><code>POS-01/PERF-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid login via button click succeeded in 1065.3 ms.</td></tr>
+<tr><td><code>POS-02/WB-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Authenticated session persisted after browser reload.</td></tr>
+<tr><td><code>POS-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Logout succeeded and redirected to /login.</td></tr>
+<tr><td><code>POS-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid login via Enter key and subsequent logout succeeded.</td></tr>
+<tr><td><code>NEG-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Both fields empty -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid user + empty password -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Empty user + valid password -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid user + wrong password -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-05</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Non-existent username -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-06</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Password case-sensitivity check -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-07</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Username case-sensitivity check -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-08</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Leading/trailing whitespace in username -&gt; blocked cleanly.</td></tr>
+<tr><td><code>BB-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Boundary Value Analysis (1, 255, 1000 chars) handled without crash or HTTP 500.</td></tr>
+<tr><td><code>BB-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Unicode / Urdu / Emoji input handled gracefully.</td></tr>
+<tr><td><code>BB-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Responsive layout verified across Mobile (390x844), Tablet (768x1024), Desktop (1280x800).</td></tr>
+<tr><td><code>SEC-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Forced browsing to /secure without session blocked and redirected.</td></tr>
+<tr><td><code>SEC-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Browser Back + Reload after logout cannot revive protected session.</td></tr>
+<tr><td><code>SEC-03/PEN-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>XSS, SQLi, SSTI, and Path Traversal payloads neutralized.</td></tr>
+<tr><td><code>PEN-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Security header audit completed (Present: [&#x27;x-frame-options&#x27;, &#x27;x-content-type-options&#x27;]).</td></tr>
+<tr><td><code>API-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>POST /authenticate valid credentials -&gt; HTTP 200.</td></tr>
+<tr><td><code>API-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>POST /authenticate invalid credentials -&gt; HTTP 200.</td></tr>
+<tr><td><code>API-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>POST /authenticate empty payload handled safely -&gt; HTTP 200.</td></tr>
+<tr><td><code>API-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Unsupported methods blocked (GET=404, DELETE=404).</td></tr></tbody></table></div><div class='card'><div class='card-header'><h2>Firefox</h2><span class='badge' style='background:#16a34a;'>PASSED (27 passed)</span></div><table><thead><tr><th>Test ID</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td><code>PERF-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>GET /login loaded with HTTP 200 in 3884.6 ms</td></tr>
+<tr><td><code>WB-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Internal form structure verified (id=&#x27;login&#x27;, method=&#x27;post&#x27;, action=&#x27;/authenticate&#x27;).</td></tr>
+<tr><td><code>WB-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Input attributes verified (name=&#x27;username&#x27;, name=&#x27;password&#x27;, type=&#x27;password&#x27;).</td></tr>
+<tr><td><code>WB-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Pre-login session cookie present (HttpOnly=True).</td></tr>
+<tr><td><code>POS-01/PERF-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid login via button click succeeded in 1455.2 ms.</td></tr>
+<tr><td><code>POS-02/WB-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Authenticated session persisted after browser reload.</td></tr>
+<tr><td><code>POS-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Logout succeeded and redirected to /login.</td></tr>
+<tr><td><code>POS-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid login via Enter key and subsequent logout succeeded.</td></tr>
+<tr><td><code>NEG-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Both fields empty -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid user + empty password -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Empty user + valid password -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid user + wrong password -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-05</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Non-existent username -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-06</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Password case-sensitivity check -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-07</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Username case-sensitivity check -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-08</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Leading/trailing whitespace in username -&gt; blocked cleanly.</td></tr>
+<tr><td><code>BB-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Boundary Value Analysis (1, 255, 1000 chars) handled without crash or HTTP 500.</td></tr>
+<tr><td><code>BB-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Unicode / Urdu / Emoji input handled gracefully.</td></tr>
+<tr><td><code>BB-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Responsive layout verified across Mobile (390x844), Tablet (768x1024), Desktop (1280x800).</td></tr>
+<tr><td><code>SEC-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Forced browsing to /secure without session blocked and redirected.</td></tr>
+<tr><td><code>SEC-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Browser Back + Reload after logout cannot revive protected session.</td></tr>
+<tr><td><code>SEC-03/PEN-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>XSS, SQLi, SSTI, and Path Traversal payloads neutralized.</td></tr>
+<tr><td><code>PEN-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Security header audit completed (Present: [&#x27;x-frame-options&#x27;, &#x27;x-content-type-options&#x27;]).</td></tr>
+<tr><td><code>API-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>POST /authenticate valid credentials -&gt; HTTP 200.</td></tr>
+<tr><td><code>API-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>POST /authenticate invalid credentials -&gt; HTTP 200.</td></tr>
+<tr><td><code>API-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>POST /authenticate empty payload handled safely -&gt; HTTP 200.</td></tr>
+<tr><td><code>API-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Unsupported methods blocked (GET=404, DELETE=404).</td></tr></tbody></table></div><div class='card'><div class='card-header'><h2>Edge</h2><span class='badge' style='background:#16a34a;'>PASSED (27 passed)</span></div><table><thead><tr><th>Test ID</th><th>Status</th><th>Details</th></tr></thead><tbody><tr><td><code>PERF-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>GET /login loaded with HTTP 200 in 4849.0 ms</td></tr>
+<tr><td><code>WB-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Internal form structure verified (id=&#x27;login&#x27;, method=&#x27;post&#x27;, action=&#x27;/authenticate&#x27;).</td></tr>
+<tr><td><code>WB-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Input attributes verified (name=&#x27;username&#x27;, name=&#x27;password&#x27;, type=&#x27;password&#x27;).</td></tr>
+<tr><td><code>WB-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Pre-login session cookie present (HttpOnly=True).</td></tr>
+<tr><td><code>POS-01/PERF-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid login via button click succeeded in 1070.2 ms.</td></tr>
+<tr><td><code>POS-02/WB-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Authenticated session persisted after browser reload.</td></tr>
+<tr><td><code>POS-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Logout succeeded and redirected to /login.</td></tr>
+<tr><td><code>POS-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid login via Enter key and subsequent logout succeeded.</td></tr>
+<tr><td><code>NEG-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Both fields empty -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid user + empty password -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Empty user + valid password -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Valid user + wrong password -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-05</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Non-existent username -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-06</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Password case-sensitivity check -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-07</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Username case-sensitivity check -&gt; blocked cleanly.</td></tr>
+<tr><td><code>NEG-08</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Leading/trailing whitespace in username -&gt; blocked cleanly.</td></tr>
+<tr><td><code>BB-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Boundary Value Analysis (1, 255, 1000 chars) handled without crash or HTTP 500.</td></tr>
+<tr><td><code>BB-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Unicode / Urdu / Emoji input handled gracefully.</td></tr>
+<tr><td><code>BB-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Responsive layout verified across Mobile (390x844), Tablet (768x1024), Desktop (1280x800).</td></tr>
+<tr><td><code>SEC-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Forced browsing to /secure without session blocked and redirected.</td></tr>
+<tr><td><code>SEC-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Browser Back + Reload after logout cannot revive protected session.</td></tr>
+<tr><td><code>SEC-03/PEN-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>XSS, SQLi, SSTI, and Path Traversal payloads neutralized.</td></tr>
+<tr><td><code>PEN-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Security header audit completed (Present: [&#x27;x-frame-options&#x27;, &#x27;x-content-type-options&#x27;]).</td></tr>
+<tr><td><code>API-01</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>POST /authenticate valid credentials -&gt; HTTP 200.</td></tr>
+<tr><td><code>API-02</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>POST /authenticate invalid credentials -&gt; HTTP 200.</td></tr>
+<tr><td><code>API-03</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>POST /authenticate empty payload handled safely -&gt; HTTP 200.</td></tr>
+<tr><td><code>API-04</code></td><td><span style='color:#16a34a;font-weight:600;'>PASS</span></td><td>Unsupported methods blocked (GET=404, DELETE=404).</td></tr></tbody></table></div>
+</div>
+</body>
+</html>

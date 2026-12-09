@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Playwright Login Test Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #1f2937; }
+    .summary { display: flex; gap: 16px; margin-bottom: 20px; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 18px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; font-size: 14px; }
+    th { background: #f9fafb; }
+  </style>
+</head>
+<body>
+  <h1>Playwright Login Test Execution Report</h1>
+  <p>Started (UTC): 2026-12-04T14:29:32.782823+00:00 | Total Duration: 14332.6 ms</p>
+  <div class="summary">
+    <div class="card"><strong>Total:</strong> 5</div>
+    <div class="card"><strong>Passed:</strong> 5</div>
+    <div class="card"><strong>Failed:</strong> 0</div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Scenario</th><th>Status</th><th>Duration</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>TC-01</td><td>Valid login &amp; logout via Enter</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>5844.8 ms</td><td>Verified login &amp; logout: You logged into a secure area!
+×</td></tr><tr><td>TC-02</td><td>Reject valid user with wrong password</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>1850.2 ms</td><td>Rejected wrong password cleanly</td></tr><tr><td>TC-03</td><td>Reject non-existent username</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>1851.5 ms</td><td>Rejected unknown user cleanly</td></tr><tr><td>TC-04</td><td>Block direct access to /secure</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>928.8 ms</td><td>Blocked unauthenticated direct access to /secure</td></tr><tr><td>TC-05</td><td>XSS payload safety check on login</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>1888.8 ms</td><td>No script execution or raw &lt;script&gt; tag injection</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

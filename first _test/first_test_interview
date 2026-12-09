@@ -1,0 +1,27 @@
+from playwright.sync_api import sync_playwright
+
+def main():
+   with sync_playwright() as p:
+      #Launch Chromimun with the browser window visable 
+      #browser = p.chromium.launch(headless=False)
+      browser = p.firefox.launch(headless=False, slow_mo=300)
+      page = browser.new_page()
+
+      #Navigate to the website 
+      page.goto("https://google.com")
+
+      #Print the page title in the terminal
+      print("Page Title:", page.title())
+      
+      #Take the screenshot and save to your project folder
+      page.screenshot(path="example.png")
+
+      #Pause briefly so you can see the open browser and close it
+      page.wait_for_timeout(3000)
+      browser.close
+if __name__ == "__main__" :
+    main()
+
+
+
+

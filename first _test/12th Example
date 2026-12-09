@@ -1,0 +1,10 @@
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as z:
+    Browser = z.chromium.launch(headless=False)
+    page = Browser.new_page()
+    page.goto ("https://faharabbas-bug-hunter.github.io/")
+    print("Page Title", page.title())
+    page.screenshot(path ="fahar_website.png")
+    page.wait_for_timeout(3000)
+    Browser.close()

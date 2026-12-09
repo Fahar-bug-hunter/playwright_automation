@@ -1,0 +1,44 @@
+{
+  "started_at_utc": "2026-12-04T14:29:32.782823+00:00",
+  "total_tests": 5,
+  "passed": 5,
+  "failed": 0,
+  "total_duration_ms": 14332.61,
+  "results": [
+    {
+      "test_id": "TC-01",
+      "name": "Valid login & logout via Enter",
+      "status": "PASS",
+      "duration_ms": 5844.78,
+      "details": "Verified login & logout: You logged into a secure area!\n\u00d7"
+    },
+    {
+      "test_id": "TC-02",
+      "name": "Reject valid user with wrong password",
+      "status": "PASS",
+      "duration_ms": 1850.23,
+      "details": "Rejected wrong password cleanly"
+    },
+    {
+      "test_id": "TC-03",
+      "name": "Reject non-existent username",
+      "status": "PASS",
+      "duration_ms": 1851.53,
+      "details": "Rejected unknown user cleanly"
+    },
+    {
+      "test_id": "TC-04",
+      "name": "Block direct access to /secure",
+      "status": "PASS",
+      "duration_ms": 928.8,
+      "details": "Blocked unauthenticated direct access to /secure"
+    },
+    {
+      "test_id": "TC-05",
+      "name": "XSS payload safety check on login",
+      "status": "PASS",
+      "duration_ms": 1888.75,
+      "details": "No script execution or raw <script> tag injection"
+    }
+  ]
+}

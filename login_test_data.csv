@@ -1,0 +1,6 @@
+case_id,case_type,username,password,expected_outcome,expected_message
+TC-01,positive,tomsmith,SuperSecretPassword!,authenticated,You logged into a secure area!
+TC-02,negative,wrong_user,SuperSecretPassword!,rejected,Your username is invalid!
+TC-03,negative,tomsmith,WrongPassword!,rejected,Your password is invalid!
+TC-04,negative,,,rejected,Your username is invalid!
+TC-05,security,"<script>window.__xss=1;</script>",TestPass123!,rejected,Your username is invalid!
