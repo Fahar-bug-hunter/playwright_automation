@@ -30,3 +30,4 @@ jobs:
 
       - name: Run Playwright tests
         run: xvfb-run pytest
+        # Trigger run
