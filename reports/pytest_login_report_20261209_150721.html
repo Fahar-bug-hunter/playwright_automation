@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pytest Playwright Login Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #1f2937; }
+    .cards { display: flex; gap: 16px; margin-bottom: 20px; }
+    .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px 18px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #e5e7eb; padding: 10px; text-align: left; font-size: 14px; }
+    th { background: #f9fafb; }
+  </style>
+</head>
+<body>
+  <h1>Pytest Playwright Login Test Report</h1>
+  <p>Started (UTC): 2026-12-09T10:07:05.559179+00:00 | Duration: 16335.5 ms</p>
+  <div class="cards">
+    <div class="card"><strong>Total:</strong> 5</div>
+    <div class="card"><strong>Passed:</strong> 5</div>
+    <div class="card"><strong>Failed:</strong> 0</div>
+  </div>
+  <table>
+    <thead>
+      <tr><th>Test Case</th><th>Status</th><th>Duration</th><th>Failure Screenshot</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>test_pos_valid_login_and_logout</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>6305.7 ms</td><td>-</td><td>Passed</td></tr><tr><td>test_neg_wrong_password</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>1814.9 ms</td><td>-</td><td>Passed</td></tr><tr><td>test_neg_invalid_username</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>1897.6 ms</td><td>-</td><td>Passed</td></tr><tr><td>test_sec_direct_access_to_secure_blocked</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>870.8 ms</td><td>-</td><td>Passed</td></tr><tr><td>test_sec_xss_payload_does_not_execute</td><td><span style='background:#16a34a;color:#fff;padding:2px 8px;border-radius:4px;font-weight:600;'>PASS</span></td><td>1805.3 ms</td><td>-</td><td>Passed</td></tr>
+    </tbody>
+  </table>
+</body>
+</html>

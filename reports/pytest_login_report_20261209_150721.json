@@ -1,0 +1,49 @@
+{
+  "started_at_utc": "2026-12-09T10:07:05.559179+00:00",
+  "total_tests": 5,
+  "passed": 5,
+  "failed": 0,
+  "total_duration_ms": 16335.53,
+  "results": [
+    {
+      "nodeid": "login_pom_suite/test_login_suite.py::test_pos_valid_login_and_logout",
+      "name": "test_pos_valid_login_and_logout",
+      "status": "PASS",
+      "duration_ms": 6305.73,
+      "screenshot": "",
+      "details": "Passed"
+    },
+    {
+      "nodeid": "login_pom_suite/test_login_suite.py::test_neg_wrong_password",
+      "name": "test_neg_wrong_password",
+      "status": "PASS",
+      "duration_ms": 1814.91,
+      "screenshot": "",
+      "details": "Passed"
+    },
+    {
+      "nodeid": "login_pom_suite/test_login_suite.py::test_neg_invalid_username",
+      "name": "test_neg_invalid_username",
+      "status": "PASS",
+      "duration_ms": 1897.6,
+      "screenshot": "",
+      "details": "Passed"
+    },
+    {
+      "nodeid": "login_pom_suite/test_login_suite.py::test_sec_direct_access_to_secure_blocked",
+      "name": "test_sec_direct_access_to_secure_blocked",
+      "status": "PASS",
+      "duration_ms": 870.79,
+      "screenshot": "",
+      "details": "Passed"
+    },
+    {
+      "nodeid": "login_pom_suite/test_login_suite.py::test_sec_xss_payload_does_not_execute",
+      "name": "test_sec_xss_payload_does_not_execute",
+      "status": "PASS",
+      "duration_ms": 1805.31,
+      "screenshot": "",
+      "details": "Passed"
+    }
+  ]
+}
